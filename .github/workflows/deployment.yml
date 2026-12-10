@@ -1,9 +1,10 @@
 name : Prepare deployment artefacts
+
 # Both workflows must be present on the repository ’ s default branch .
 on :
-  workflow_run :
-    workflows : [" Automated Release "]
-    types : [ completed ]
+   workflow_run :
+     workflows : [" Automated Release "]
+     types : [ completed ]
 
 permissions :
   contents : write
@@ -11,8 +12,8 @@ permissions :
 jobs :
   build - deployment - artefacts :
     if : >-
-      github . event . workflow_run . conclusion == ’ success ’ &&
-      github . event . workflow_run . event == ’ push ’
+       github . event . workflow_run . conclusion == ’ success ’ &&
+       github . event . workflow_run . event == ’ push ’
     runs - on : ubuntu -24.04
 
     steps :
@@ -48,9 +49,9 @@ jobs :
             -- tag " $IMAGE " .
 
       - name : Save image and checksums
-          run : |
-            podman save -- format docker - archive -- output calculator - image . tar " $IMAGE "
-            sha256sum calculator - source . zip calculator - image . tar > SHA256SUMS
+        run : |
+        podman save -- format docker - archive -- output calculator - image . tar " $IMAGE "
+        sha256sum calculator - source . zip calculator - image . tar > SHA256SUMS
 
       # Upload checksums last . The watcher waits until all assets exist and match .
       - name : Add artefacts to the existing release
